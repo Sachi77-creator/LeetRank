@@ -1,14 +1,19 @@
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
-        int r=matrix.length;
-        int c=matrix[0].length;
-        for(int i=0;i<r;i++)
-        {
-          for(int j=0;j<c;j++)
-          {
-             if(matrix[i][j]==target)
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0)
+            return false;
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+        int r = 0;      
+        int c=cols-1;
+        while (r < rows && c >= 0) {
+            if (matrix[r][c] == target) {
                 return true;
-          }
+            } else if (matrix[r][c] > target) {
+                c--;   
+            } else {
+                r++;    
+            }
         }
         return false;
     }
