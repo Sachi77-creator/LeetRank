@@ -1,12 +1,12 @@
 class Solution {
     public int countAsterisks(String s) {
         int count = 0;
-        boolean insidePipe = false;
+        boolean inside = false;
         for (char ch : s.toCharArray()) {
             if (ch == '|') {
-                insidePipe = !insidePipe; 
+                inside = !inside;   
             }
-            else if (ch == '*' && !insidePipe) {
+            else if (ch == '*' && !inside) {
                 count++;
             }
         }
