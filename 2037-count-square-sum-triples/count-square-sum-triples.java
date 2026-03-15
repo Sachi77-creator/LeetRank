@@ -1,17 +1,17 @@
 class Solution {
     public int countTriples(int n) {
-        int c = 0;
-        for(int i = 1; i <= n; i++) {
-            for(int j = 1; j <= n; j++) {
-                int sum = i*i + j*j;
-                for(int k = 1; k <= n; k++) {
-                    if(sum == k*k) {
-                        c++;
-                    }
+        int count = 0;
+
+        for(int a = 1; a <= n; a++) {
+            for(int b = 1; b <= n; b++) {
+                int c = (int)Math.sqrt(a*a + b*b);
+                
+                if(c*c == a*a + b*b && c <= n) {
+                    count++;
                 }
             }
         }
 
-        return c;
+        return count;
     }
 }
