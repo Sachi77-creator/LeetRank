@@ -2,19 +2,12 @@ class Solution {
 public:
     vector<int> separateDigits(vector<int>& nums) {
         vector<int> ans;
-        for(int i=0;i<nums.size();i++)
+        for(int num:nums)
         {
-            vector<int>temp;
-            int n=nums[i];
-            while(n>0)
+            string s=to_string(num);
+            for(char c:s)
             {
-                int r=n%10;
-                temp.push_back(r);
-                n=n/10;
-            }
-            for(int j=temp.size()-1;j>=0;j--)
-            {
-                ans.push_back(temp[j]);
+                ans.push_back(c-'0');
             }
         }
         return ans;
