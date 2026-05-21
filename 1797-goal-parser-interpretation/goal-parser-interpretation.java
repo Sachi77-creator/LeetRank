@@ -1,8 +1,6 @@
 class Solution {
     public String interpret(String command) {
-        
         StringBuilder result = new StringBuilder();
-        
         for(int i = 0; i < command.length(); i++)
         {
             if(command.charAt(i) == 'G')
@@ -20,7 +18,6 @@ class Solution {
                 i += 3;
             }
         }
-        
         return result.toString();
     }
 }
