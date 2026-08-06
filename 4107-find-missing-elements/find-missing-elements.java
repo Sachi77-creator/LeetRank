@@ -2,20 +2,23 @@ import java.util.*;
 
 class Solution {
     public List<Integer> findMissingElements(int[] nums) {
-        List<Integer> l = new ArrayList<>();
-        
-        Arrays.sort(nums);
-        
-        int small = nums[0];
-        
-        for (int i = 0; i < nums.length; i++) {
-            while (nums[i] > small) {
-                l.add(small);
-                small++;
-            }
-            small++; 
+       List<Integer> ans=new ArrayList<>();
+      HashSet<Integer> set=new HashSet<>();
+      int min=nums[0];
+      int max=nums[0];
+      for(int num:nums)
+      {
+         set.add(num);
+         min=Math.min(min,num);
+         max=Math.max(max,num);
+      }
+      for(int i=min+1;i<max;i++)
+      {
+        if(!set.contains(i))
+        {
+            ans.add(i);
         }
-    
-        return l;
+      }
+      return ans;
     }
 }
