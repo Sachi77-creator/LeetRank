@@ -1,45 +1,30 @@
 class Solution {
-    private String match(String w,int index)
-    {
-        int i=0,j=index-1;
-        char[] ch=w.toCharArray();
-        while(i<j)
-        {
-            char temp=ch[j];
-            ch[j]=ch[i];
-            ch[i]=temp;
-            i++;
-            j--;
-        }
-        StringBuilder sb=new StringBuilder();
-        for(int k=0;k<ch.length;k++)
-        {
-            sb.append(ch[k]);
-        }
-        return sb.toString();
-    }
     public String reversePrefix(String word, char ch) {
-        int l=word.length();
-        int index=0;
-        boolean found=false;
-        String ans="";
-        for(int i=0;i<l;i++)
-        {
-            if(word.charAt(i)== ch)
-            {
-                index=i+1;
-                found=true;
+
+        char[] arr = word.toCharArray();
+
+        int index = -1;
+
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == ch) {
+                index = i;
                 break;
             }
         }
-        if(!found)
-        {
+
+        if (index == -1)
             return word;
+
+        int left = 0, right = index;
+
+        while (left < right) {
+            char temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+            left++;
+            right--;
         }
-        else
-        {
-            ans= match(word,index);
-        }
-        return ans;
+
+        return new String(arr);
     }
 }
