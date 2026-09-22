@@ -1,26 +1,23 @@
 class Solution {
     public int[] sortArrayByParity(int[] nums) {
-        if(nums.length==1)
-        {
-            return new int[]{nums[0]};
-        }
-        int n=nums.length;
-        int i=0;
-        int j=n-1;
-        int[] ans=new int[n];
-        for(int num:nums)
-        {
-            if(num%2!=0)
-            {
-                ans[j]=num;
+        int i = 0;
+        int j = nums.length - 1;
+        while (i < j) {
+            if (nums[i] % 2 == 0) {
+                i++;
+            } 
+            else if (nums[j] % 2 != 0) {
+                j--;
+            } 
+            else {
+                int temp = nums[i];
+                nums[i] = nums[j];
+                nums[j] = temp;
+
+                i++;
                 j--;
             }
-            else
-            {
-                ans[i]=num;
-                i++;
-            }
         }
-        return ans;
+        return nums;
     }
 }
