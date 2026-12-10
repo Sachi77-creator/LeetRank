@@ -1,15 +1,18 @@
+
 class Solution {
     public int buyChoco(int[] prices, int money) {
-        Arrays.sort(prices);
-        int amount=money;
-        for(int i=0;i<2;i++)
-        {
-           amount-=prices[i];
+        int first = Integer.MAX_VALUE;
+        int second = Integer.MAX_VALUE;
+        for (int price : prices) {
+            if (price < first) {
+                second = first;
+                first = price;
+            }
+            else if (price < second) {
+                second = price;
+            }
         }
-        if(amount>=0)
-        {
-           return amount;   
-        }
-        return money;
+        int remaining = money - (first + second);
+        return remaining >= 0 ? remaining : money;
     }
 }
