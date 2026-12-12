@@ -1,41 +1,26 @@
 class Solution {
     public List<Integer> findValidElements(int[] nums) {
-        int n=nums.length;
-        List<Integer> ans=new ArrayList<>();
-        if (n == 1) {
-            ans.add(nums[0]);
-            return ans;
-        }
-        ans.add(nums[0]);
-        for(int i=1;i<n-1;i++)
-        {
-           boolean set=true;
-           for(int j=i-1;j>=0;j--)
-           {
-              if(nums[i]<=nums[j])
-              {
-                 set=false;
-                 break;
-              }
-           }
-           if(!set)
-           {
-              set=true;
-              for(int k=i+1;k<n;k++)
-              {
-                  if(nums[i]<=nums[k])
-                  {
-                       set=false;
-                       break;
-                  }
-              }
-           }
-           if(set)
-           {
-              ans.add(nums[i]);
-           }
-        }
-        ans.add(nums[n-1]);
-        return ans;
+       int n=nums.length;
+       List<Integer> ans=new ArrayList<>();
+       int[] left=new int[n];
+       int[] right=new int[n];
+       left[0]=Integer.MIN_VALUE;
+       right[n-1]=Integer.MIN_VALUE;
+       for(int i=1;i<n;i++)
+       {
+            left[i]=Math.max(nums[i-1],left[i-1]);
+       }
+       for(int i=n-2;i>=0;i--)
+       {
+             right[i]=Math.max(nums[i+1],right[i+1]);
+       }
+       for(int i=0;i<n;i++)
+       {
+          if(nums[i]>left[i] || nums[i]>right[i])
+          {
+               ans.add(nums[i]);
+          }
+       }
+       return ans;
     }
 }
