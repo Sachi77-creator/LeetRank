@@ -1,13 +1,14 @@
+
 class Solution {
     public double average(int[] salary) {
-        int l=salary.length;
-        Arrays.sort(salary);
-        double sum=0.0;
-        for(int i=1;i<l-1;i++)
-        {
-            sum+=salary[i];
+        int min = Integer.MAX_VALUE;
+        int max = Integer.MIN_VALUE;
+        int sum = 0;
+        for (int num : salary) {
+            min = Math.min(min, num);
+            max = Math.max(max, num);
+            sum += num;
         }
-        double count=l-2;
-        return sum/count;
+        return (double)(sum - min - max) / (salary.length - 2);
     }
 }
